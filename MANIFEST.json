@@ -4,8 +4,8 @@
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 123,
-      "sha256": "26458db1505fcf15ea829919912159a5a62410441aaf211daa8b78630fd16549"
+      "bytes": 254,
+      "sha256": "f5bc7c17063082607a7ebfb8ea44e44bf1504c44385752bcf3f5ee90e99f8153"
     },
     {
       "path": ".github/workflows/tests.yml",

@@ -5,3 +5,6 @@
 *.jsonl text eol=lf
 *.yml text eol=lf
 *.cmd text eol=crlf
+# The demo reports include hashes and character counts of the exact input text.
+examples/* text eol=lf
+sample-output/* text eol=lf
