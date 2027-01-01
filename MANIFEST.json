@@ -1,6 +1,6 @@
 {
   "format": "microtools.file-manifest.v1",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,8 +19,8 @@
     },
     {
       "path": "BUILD_NOTES.txt",
-      "bytes": 2544,
-      "sha256": "ab951966a805be35b616516dc4a7b5d46fdf5d9e9098418e7a2b71bf5c673899"
+      "bytes": 3118,
+      "sha256": "17865c470b8f5c6765625d83e7324517cb9782885f3bfb5662d5795f6568c315"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -34,23 +34,23 @@
     },
     {
       "path": "Open-Tools.cmd",
-      "bytes": 177,
-      "sha256": "a1bfc224fbd290075c9005170cdf4e6ea39f0b1cb33b571140415e4c57184281"
+      "bytes": 1562,
+      "sha256": "c6b243b6fa002aa32a57238f9461b950a0423d035b87a6a703d67ad992c2b6ff"
     },
     {
       "path": "README.md",
-      "bytes": 12526,
-      "sha256": "25d376b69443eb3dbd97c7b7044ca17dff58dc5db704de36f8a3fee41b8683b6"
+      "bytes": 14023,
+      "sha256": "564f26588d02a1629cffc2e3fad6e90176f38f41ab7a8243ed12111f57d376dd"
     },
     {
       "path": "Run-Demo.cmd",
-      "bytes": 192,
-      "sha256": "cee05d2272b0079aeada700fe666082f545f9c79dca3fd8be0e8e928ec4b4f00"
+      "bytes": 305,
+      "sha256": "309928cc4f896eaa116fe06c9fc24831ba4001ffa21c005cd0caf77e0ea8f141"
     },
     {
       "path": "docs/DIAGNOSTICS.md",
-      "bytes": 10562,
-      "sha256": "4df636e32418485af44a544c5d53d106efd620d84721f7eebfd21a600495dae7"
+      "bytes": 10812,
+      "sha256": "9b126fb7a3387dd9b9e3c8693d8af5584da90c83b4d6dac91c1822b58b37b0d6"
     },
     {
       "path": "docs/GITHUB_UPLOAD.md",
@@ -125,7 +125,7 @@
     {
       "path": "microtools_free/__init__.py",
       "bytes": 86,
-      "sha256": "e22a8d336141fdf0009b34d227f349e9c9dbe7c6ee18dc759f261fb6ec8e4ca5"
+      "sha256": "2f824b2704e273c6a45d4de60d74fe9c1695471ca0123c4b0b6172243daea729"
     },
     {
       "path": "microtools_free/__main__.py",
@@ -134,23 +134,23 @@
     },
     {
       "path": "microtools_free/batchcontract.py",
-      "bytes": 7520,
-      "sha256": "8dc1da1d9bd9071e3d900e59716204880d6baec788a01a4ba00d24a7b763db3b"
+      "bytes": 7622,
+      "sha256": "a71709cf660477907094dcc98a4a5a23d47d086fb6de074459436c6b445bfda4"
     },
     {
       "path": "microtools_free/cli.py",
-      "bytes": 8332,
-      "sha256": "fb61128adde6afa77627527c996b9215b305acfc4f069e9de573d4f5e31a0f15"
+      "bytes": 8407,
+      "sha256": "0a8d1c98123a9caf8ab0f5e1b1caaae830b190f651ef684570b5b892aa7768f5"
     },
     {
       "path": "microtools_free/common.py",
-      "bytes": 4559,
-      "sha256": "174da5d166f3fdff04b0b1f8a8cd55615fa83f5b7860408f76d4c8a46a923a73"
+      "bytes": 5177,
+      "sha256": "31727f0fbdeda9a1407a7d234cbf3aca541dc5809dc2b977e4a842f49bd2992d"
     },
     {
       "path": "microtools_free/demo.py",
-      "bytes": 4255,
-      "sha256": "ddcfefe845469f4a9949b7e904a8204a6f7cb377969bb12e4600620b25ab6910"
+      "bytes": 4488,
+      "sha256": "63f57d839737506645986fd0a7931b977510234d8118c440b6b755da153f9313"
     },
     {
       "path": "microtools_free/diagnostics.py",
@@ -159,8 +159,8 @@
     },
     {
       "path": "microtools_free/diffing.py",
-      "bytes": 3311,
-      "sha256": "393e00df85491f451045137e9453354b7c465cb408989a0295d7506f896a2010"
+      "bytes": 4904,
+      "sha256": "614b0d5f63b5843adb5d3fce476e57cb103b1b60648be41dc1c3e1c7b613f893"
     },
     {
       "path": "microtools_free/jsonldoctor.py",
@@ -169,13 +169,13 @@
     },
     {
       "path": "microtools_free/logredact.py",
-      "bytes": 4704,
-      "sha256": "eb1e33da692430dfed77170b6547efd242369b0079675df38f5b6df2f69792f1"
+      "bytes": 5216,
+      "sha256": "2c67d1ded4ea8a1c19ef3fa3a695baa6cd46e3518bbf98ce5469e6290b243a84"
     },
     {
       "path": "microtools_free/retrylens.py",
-      "bytes": 10232,
-      "sha256": "618cc9200960ed52eeb1ee0650eaa7a227c4e4e310e5b766a8de6cefb1a66457"
+      "bytes": 10234,
+      "sha256": "324f719270d8d4eb6daa8d3acbf15fbcf68188957797553706efd65380b36ff9"
     },
     {
       "path": "microtools_free/schemas/openai-batch-envelope-2026-10-17/error.json",
@@ -194,13 +194,13 @@
     },
     {
       "path": "microtools_free/streamusage.py",
-      "bytes": 11069,
-      "sha256": "b4972de73501f3dd5384ccc7f6f2de0fefd278b11b34b6736e048ffa6a64e247"
+      "bytes": 11426,
+      "sha256": "3c17df99396e2fcde7159092e56a6a825d445a765809bb9d1e64f37d3a7161c7"
     },
     {
       "path": "pyproject.toml",
-      "bytes": 487,
-      "sha256": "adf4cb2a07d4a522fef3442901162cc0d1b235656a3f81c3b33f26f28329e946"
+      "bytes": 539,
+      "sha256": "040d6fd6c77830f5a687662681657ecd17085fcceb2860472cb0df063ad8ec5c"
     },
     {
       "path": "sample-output/accepted-rows.jsonl",
@@ -209,18 +209,18 @@
     },
     {
       "path": "sample-output/batch-input.json",
-      "bytes": 851,
-      "sha256": "23a9800d77e03bda2aac433590d2f1cbd2281a716ff6b1ffb6b39cdb2d472c26"
+      "bytes": 892,
+      "sha256": "5476f2bf3f7eb4c68ea4ecca6f4b20109a6962c93b7149693c6a37b5528ec624"
     },
     {
       "path": "sample-output/batch-results.json",
-      "bytes": 853,
-      "sha256": "db285f9384859c81896799214666fdcf7fb9aa97f6d4e281da553467766028be"
+      "bytes": 894,
+      "sha256": "031489b443989b320a6afc0bd16900ee45ca57af227d4687fac3dc6feae3cedc"
     },
     {
       "path": "sample-output/config-diff.json",
-      "bytes": 417,
-      "sha256": "598d76473a12549ced2a5bb158c90e235778361b2043ae79964f0f68b92635f2"
+      "bytes": 543,
+      "sha256": "26598984726f1f93af678ae2455ef94e27884c1e24eac2e2578d8e503f064f41"
     },
     {
       "path": "sample-output/demo-summary.json",
@@ -264,8 +264,8 @@
     },
     {
       "path": "sample-output/stream-usage.json",
-      "bytes": 1414,
-      "sha256": "967344b85110c1436b8d825512bf79594cd40f08365f173a4cfe832359b546e5"
+      "bytes": 1537,
+      "sha256": "4fac05c7406dd47bf629e4c9f52473f30acdae4390858e77d229d8fb2906329a"
     },
     {
       "path": "scripts/check_schemas.py",
@@ -274,8 +274,8 @@
     },
     {
       "path": "scripts/installed_smoke.py",
-      "bytes": 2869,
-      "sha256": "a48cb5b26569ccf8be8f61f97f1c74774817035f7182d1fcd44fadf8f9c92c6a"
+      "bytes": 2938,
+      "sha256": "eb68f0a2716a7b989666ab69834a88b884559246022eed2dd42a71991ba5cb75"
     },
     {
       "path": "scripts/verify.py",
@@ -286,6 +286,21 @@
       "path": "tests/test_cli.py",
       "bytes": 6291,
       "sha256": "b3c471ba7e91103322554e5f1816c15a63cdbc19f78de3f204fd3b195c204ca0"
+    },
+    {
+      "path": "tests/test_cli_basic.py",
+      "bytes": 10603,
+      "sha256": "bd21b53ba519c10b5f9b9b6680bd945a50a04b6d43a49d3201a68d1d20bb6a09"
+    },
+    {
+      "path": "tests/test_cli_diagnostics.py",
+      "bytes": 10935,
+      "sha256": "ad9530e6241e003dd0e10ba6ee6c28fb7c24c7316392607622c22c45830b60a5"
+    },
+    {
+      "path": "tests/test_cli_redaction.py",
+      "bytes": 3539,
+      "sha256": "0cda1b4c5fbf029f0723e54f141495a3516bb71d995a780b58bff4d74957405f"
     },
     {
       "path": "tests/test_diagnostic_cli.py",
@@ -308,6 +323,16 @@
       "sha256": "2b3948c0402945f53bbb5a11364a24e9b07a0ecf6590a6d709490abef8d2ed83"
     },
     {
+      "path": "tests/test_redaction_regression.py",
+      "bytes": 2631,
+      "sha256": "14d7b204bcedcef71dc69fbbfed028e58732fd083b3bccc3cb45fd0a612956fa"
+    },
+    {
+      "path": "tests/test_release.py",
+      "bytes": 3044,
+      "sha256": "a84ec1642833e09d98f1938db4d2b29c6dc9b740737c7d0b4be88666c4724adf"
+    },
+    {
       "path": "tests/workspace.py",
       "bytes": 689,
       "sha256": "3810e8884d7fc2f5887a55361e4ccb3475ed45bd30371ffe949d31e23779d60b"
@@ -316,6 +341,11 @@
       "path": "verification/github-2026-10-17.json",
       "bytes": 2025,
       "sha256": "a0cf91b79da78833787f3f668e18314e1abbd015f1e3da3a9d27df532b625240"
+    },
+    {
+      "path": "verification/python-3.12-v0.2.1.json",
+      "bytes": 47743,
+      "sha256": "4d47f5f685b83aa880b80efa53c6a66ac2505c9ead57a16c90dd064ef9d80a1a"
     },
     {
       "path": "verification/python-3.13.json",

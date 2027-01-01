@@ -11,7 +11,7 @@ DEFAULT_KEYS = ["api_key", "api-key", "apikey", "api_secret", "access_token", "a
 AUTH = re.compile(r"\b(?:proxy-authorization|authorization)\b[\"']?\s*[:=]\s*[\"']?(?:bearer|basic)\s+(?P<secret>[A-Za-z0-9._~+/=-]+)", re.IGNORECASE)
 TOKENS = re.compile(r"(?<![A-Za-z0-9_])(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|(?:AKIA|ASIA)[A-Z0-9]{16})(?![A-Za-z0-9_])")
 URL_CREDENTIALS = re.compile(r"\b[a-z][a-z0-9+.-]*://(?P<secret>[^\s/@\"']+:[^\s/@\"']+)@", re.IGNORECASE)
-EMAIL = re.compile(r"(?<![\w.+-])[A-Za-z0-9.!#$%&'*+?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}(?![\w.-])")
+EMAIL = re.compile(r"(?<![\w.+-])[A-Za-z0-9.!#$%&'*+?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}(?![\w-]|\.[\w-])")
 PEM = re.compile(r"-----BEGIN (?P<label>(?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY)-----[\s\S]*?-----END (?P=label)-----")
 
 
@@ -23,7 +23,21 @@ def redact(text: str, *, extra_secrets: list[str] | None = None, extra_keys: lis
         raise ToolError("Use at most 64 additional key names containing letters, digits, underscores or hyphens")
     keys = sorted(set(DEFAULT_KEYS + extra_keys), key=lambda value: (-len(value), value))
     key_pattern = "|".join(re.escape(key) for key in keys)
-    fields = re.compile(r"(?<![A-Za-z0-9_-])(?P<quote>[\"']?)(?:" + key_pattern + r")(?P=quote)\s*[:=]\s*(?P<secret>\"(?:\\.|[^\"\\\r\n])*\"|'(?:\\.|[^'\\\r\n])*'|[^\s,;}\]\r\n]+)", re.IGNORECASE)
+    # An empty field can be followed by a wrapped value or the next log field.
+    # Leave a new assignment for its own match. A trailing = or == on a
+    # standalone value is padding, not evidence of a new assignment.
+    next_assignment = (
+        r"(?![ \t]*(?:\r\n?|\n)\s*(?:"
+        r"[A-Za-z_][A-Za-z0-9_-]*[ \t]*=[ \t]*[^=\s]"
+        r"|(?P<next_quote>[\"']?)(?:" + key_pattern + r")(?P=next_quote)[ \t]*[:=]"
+        r"))"
+    )
+    fields = re.compile(
+        r"(?<![A-Za-z0-9_-])(?P<quote>[\"']?)(?:" + key_pattern + r")(?P=quote)\s*[:=]"
+        + next_assignment
+        + r"""\s*(?P<secret>"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'|[^\s,;}\]\r\n]+)""",
+        re.IGNORECASE,
+    )
     spans: list[tuple[int, int]] = []
     counts: dict[str, int] = {}
 

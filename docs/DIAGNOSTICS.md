@@ -37,6 +37,8 @@ Null/absent usage never becomes zero. A real zero remains zero. Saved comparison
 | `finish_markers_for_observed_choices` | Terminal marker and finish reasons for the choices actually observed |
 | `comparison.status` | `not_requested`, `matched`, `different`, `missing_saved_usage`, `invalid_saved_usage`, `capture_usage_unknown` or `capture_identity_ambiguous` |
 
+The optional `comparison.summary` labels equal and different counts in plain English. The saved response ID is not matched to the stream. Make sure both files come from the same request.
+
 Reports omit content text, stream IDs and provider error messages. Counts and line numbers remain visible. Captured markers and matching counts do not prove recording completeness, authenticity or billing accuracy. Responses API and other providers' stream formats are excluded.
 
 ## RetryLens
@@ -109,7 +111,7 @@ Duplicate `custom_id` values are rejected with their original line number. IDs a
 
 Bodies are **opaque JSON objects**. The tool does not check model availability, message syntax, required endpoint parameters, token limits, provider quotas or the provider's larger file-size allowance. It does not join results to inputs, generate retries, submit jobs or certify API acceptance.
 
-A well-formed error record can return `0`: the format passed. `provider_error_rows` and `http_error_rows` summarize recorded failures separately from malformed envelopes. Reports include paths and line numbers; they omit custom IDs, body contents and error messages.
+The field `format_result` describes the file structure check. A well-formed error record can return `0`: the format passed. `provider_error_rows` and `http_error_rows` summarize recorded failures separately from malformed envelopes. Reports include paths and line numbers; they omit custom IDs, body contents and error messages.
 
 ## Public format references
 

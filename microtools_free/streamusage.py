@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .common import ToolError
+from .common import ToolError, canonical
 from .diagnostics import Findings, MAX_RECORDS, nonnegative_int, strict_object
 
 PROFILE = "openai-chat-completions-sse-v1"
@@ -188,6 +188,7 @@ def audit_stream(text: str, *, saved=None, compare_saved: bool = False,
 
     comparison = {"requested": compare_saved, "status": "not_requested", "differences": []}
     if compare_saved:
+        canonical(saved)  # Apply the same Unicode check as for captured events.
         value = saved if saved_is_usage else saved.get("usage") if isinstance(saved, dict) else None
         if value is None:
             findings.add("missing_saved_usage", "Saved record has no non-null usage object")
@@ -208,6 +209,8 @@ def audit_stream(text: str, *, saved=None, compare_saved: bool = False,
                             "field": field, "captured": latest.get(field),
                             "saved": saved_counts.get(field)})
                 comparison["status"] = "different" if comparison["differences"] else "matched"
+                comparison["summary"] = ("Token counts differ" if comparison["differences"]
+                                         else "Token counts match")
                 if comparison["differences"]:
                     findings.add("usage_not_preserved",
                                  "Captured and saved usage fields differ or are missing")
@@ -220,7 +223,8 @@ def audit_stream(text: str, *, saved=None, compare_saved: bool = False,
         "null_usage_events": null_usage_events, "valid_usage_snapshots": valid_usage_events,
         "latest_observed_usage": latest, "latest_usage_line": latest_line,
         "comparison": comparison, **findings.report(),
-        "scope": "Recorded Chat Completions SSE only. Uses the latest valid usage snapshot; "
+        "scope": "Recorded Chat Completions SSE only. A match covers token counts only. "
+                 "Check that the saved file belongs to this request. Uses the latest valid usage snapshot; "
                  "snapshots are not added. Does not recover missing counts, estimate a bill, "
                  "authenticate captures or establish that an entire request was recorded.",
     }

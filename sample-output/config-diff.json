@@ -18,5 +18,5 @@
       "after": 0.2
     }
   ],
-  "scope": "JSON values; object key order ignored, array order significant"
+  "scope": "JSON values. Object key order ignored, array order significant. Ignored positions within reported arrays use null placeholders. Reports may include sensitive values. Review before sharing."
 }

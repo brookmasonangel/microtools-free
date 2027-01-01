@@ -4,6 +4,7 @@
   "kind": "input",
   "schema_id": "https://raw.githubusercontent.com/brookmasonangel/microtools-free/main/microtools_free/schemas/openai-batch-envelope-2026-10-17/input.json",
   "valid": true,
+  "format_result": "File format passed",
   "physical_lines": 2,
   "parsed_object_rows": 2,
   "accepted_rows": 2,

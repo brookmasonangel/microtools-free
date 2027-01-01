@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 CODE = r'''
+from importlib.metadata import version
 from pathlib import Path
 import json
 import subprocess
@@ -18,7 +19,7 @@ from microtools_free.batchcontract import schema
 source = Path(sys.argv[1]).resolve()
 installed = Path(microtools_free.__file__).resolve()
 assert not installed.is_relative_to(source), installed
-assert microtools_free.__version__ == "0.2.0"
+assert version("microtools-free") == microtools_free.__version__ == "0.2.1"
 for kind in ("input", "result", "error"):
     assert schema(kind)["type"] == "object"
 
@@ -61,7 +62,7 @@ def main():
             raise RuntimeError("Installed microtools-free console command was not found")
         result = subprocess.run([console, "--version"], cwd=directory,
                                 text=True, capture_output=True, check=True)
-        if result.stdout.strip() != "0.2.0":
+        if result.stdout.strip() != "0.2.1":
             raise AssertionError(result.stdout)
         print("PASS: installed console entry point.")
 

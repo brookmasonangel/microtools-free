@@ -17,6 +17,9 @@ from .batchcontract import audit_batch
 def build_demo(destination: Path | None = None) -> dict:
     root = Path(__file__).resolve().parent.parent
     examples = root / "examples"
+    if not (examples / "prompt-before.txt").is_file():
+        raise ToolError("This demo needs the examples in the full source ZIP. "
+                        "Extract it and run python -m microtools_free.demo from its top folder.")
     destination = destination or root / "demo-output" / uuid.uuid4().hex[:12]
     if destination.exists():
         raise ToolError("Demo destination already exists; choose a new directory")

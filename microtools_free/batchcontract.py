@@ -147,6 +147,7 @@ def audit_batch(text: str, *, kind: str = "input", endpoint: str | None = None,
     return {
         "tool": "BatchContractCheck", "profile": PROFILE, "kind": kind,
         "schema_id": definition["$id"], "valid": findings.total == 0,
+        "format_result": "File format passed" if findings.total == 0 else "File format issues found",
         "physical_lines": physical, "parsed_object_rows": len(rows),
         "accepted_rows": valid, "rejected_rows": physical - valid,
         "provider_error_rows": provider_errors, "http_error_rows": http_errors,

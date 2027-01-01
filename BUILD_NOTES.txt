@@ -1,5 +1,5 @@
 MICRO TOOLS FREE - BUILD NOTES
-Version 0.2.0 - 2026-10-17
+Version 0.2.1 - 2027-01-01
 
 Seven tools in one public, MIT-licensed package
 PromptDiff: text differences and optional whitespace normalization.
@@ -10,8 +10,17 @@ StreamUsageAudit: captured Chat Completions SSE usage and saved-record compariso
 RetryLens: explicit recorded HTTP attempt timing and retry-header comparisons.
 BatchContractCheck: dated Batch envelope profiles and file consistency checks.
 
+Changes in 0.2.1
+ConfigDiff rejects decimal precision loss on CLI input and omits ignored descendants.
+PromptDiff handles internal Unicode line separators without false end-of-file markers.
+LogRedact handles sentence-ending punctuation and adjacent empty assignments.
+RetryLens checks offset minutes, and StreamUsageAudit validates saved Unicode.
+Reports distinguish file format checks, provider errors and token-count comparisons.
+Windows launchers now check Python availability and version before starting.
+The demo explains when source examples are missing.
+
 Implementation and boundaries
-The three new diagnostics use standard-library parsing, date arithmetic and fixed
+The three recorded-file diagnostics use standard-library parsing, date arithmetic and fixed
 field checks. No requests, credentials, model execution, retry scheduling,
 execution-control framework or remote service is included.
 The Batch schemas are self-contained Draft 2020-12 documents bundled in the package.
@@ -20,8 +29,8 @@ See README.md and docs/DIAGNOSTICS.md for input formats, limits and interpretati
 Examples and sample-output contain fictional data.
 
 Retained local evidence
-119 tests passed on Windows with Python 3.14.3, with no failures, errors or skips.
-See verification/python-3.14-v0.2.0.json for names and log.
+See verification/python-3.12-v0.2.1.json for local results and individual test names.
+Use the matching GitHub run for Windows and Ubuntu checks.
 The expanded demo exercises all seven tools and has eleven aggregate checks.
 The older 55-test results in verification describe the previous four-tool release.
 

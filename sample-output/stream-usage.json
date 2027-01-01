@@ -36,7 +36,8 @@
       "prompt_tokens": 40,
       "completion_tokens": 10,
       "total_tokens": 50
-    }
+    },
+    "summary": "Token counts differ"
   },
   "total_issues": 1,
   "issues_by_code": {
@@ -50,5 +51,5 @@
     }
   ],
   "issue_details_truncated": false,
-  "scope": "Recorded Chat Completions SSE only. Uses the latest valid usage snapshot; snapshots are not added. Does not recover missing counts, estimate a bill, authenticate captures or establish that an entire request was recorded."
+  "scope": "Recorded Chat Completions SSE only. A match covers token counts only. Check that the saved file belongs to this request. Uses the latest valid usage snapshot; snapshots are not added. Does not recover missing counts, estimate a bill, authenticate captures or establish that an entire request was recorded."
 }

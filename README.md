@@ -1,5 +1,7 @@
 # Micro Tools Free
 
+**Version 0.2.1**
+
 Seven free local utilities for technical workflow files: text and configuration differences, JSONL checks, log redaction, captured stream usage, recorded HTTP retry timing and Batch file envelopes.
 
 [Download source ZIP](https://github.com/brookmasonangel/microtools-free/archive/refs/heads/main.zip) | [Current GitHub checks](https://github.com/brookmasonangel/microtools-free/actions/workflows/tests.yml)
@@ -38,7 +40,7 @@ py -3 -m microtools_free promptdiff examples/prompt-before.txt examples/prompt-a
 py -3 -m microtools_free promptdiff examples/prompt-before.txt examples/prompt-after.txt --output prompt-report.json
 ```
 
-Exact decoded text is compared by default, including line endings and the final newline. `--ignore-whitespace` collapses whitespace within each line and normalizes line endings/final-newline differences. Raw decoded-text hashes remain in the report. The tool compares text; it does not grade whether a prompt produces better responses.
+Exact decoded text is compared by default, including line endings and the final newline. Reported line counts use LF or CRLF boundaries. In exact mode, embedded Unicode separators and standalone carriage returns are text. `--ignore-whitespace` collapses whitespace within each line and normalizes line endings/final-newline differences. Raw decoded-text hashes remain in the report. The tool compares text; it does not grade whether a prompt produces better responses.
 
 ## ConfigDiff
 
@@ -47,6 +49,10 @@ py -3 -m microtools_free configdiff examples/config-before.json examples/config-
 ```
 
 Reports added, removed and replaced JSON values with JSON Pointer paths. Object key order is ignored; array order matters. Numeric `1` and `1.0` compare equally; boolean `true` remains distinct from numeric `1`. Repeat `--ignore` for more subtrees. Escape `~` as `~0` and `/` as `~1` inside pointer tokens. JSON only; YAML/TOML parsing is not included.
+
+When an entire parent value changes, ConfigDiff leaves ignored object fields out of the reported parent. Ignored array positions appear as null placeholders so that later indices still match the input. A parent can still count as added or removed even when all its children are ignored. The report lists ignored paths and can include other values. Review before sharing.
+
+The ConfigDiff command rejects a decimal if parsing and re-encoding it as a standard JSON number would change its numerical value. This check also applies to ignored fields. It preserves ordinary numbers as numbers and treats equivalent spellings equally. It does not preserve the original decimal spelling or add arbitrary precision. Python callers must read inputs with `read_json(path, check_decimals=True)` to obtain this check. Values already rounded before the comparison cannot be recovered.
 
 ## JSONLDoctor
 
@@ -77,9 +83,11 @@ py -3 -m microtools_free logredact examples/demo.log --emails --secrets-file exa
 
 By default it prints a summary, not the log. `--preview` prints redacted text. `--output` creates a separate redacted log; `--report` creates a JSON summary. Both refuse existing filenames. Neither the original matched values nor supplied secret values are included in the summary.
 
+Keep assignments on one line where possible. A single quoted value or unquoted token on the next line can also be masked. A new line that looks like a separate `name=value` assignment is treated as a new field. Review ambiguous line breaks, multiline values and the whole copy before sharing.
+
 Patterns cover bearer/basic authorization headers, named credential fields, selected token prefixes, URL username/password pairs, and complete supported private-key blocks. Credential keys include API keys, access/refresh tokens, client secrets, passwords, AWS secret/session fields and private keys. `--key pin` adds a field name. `--emails` enables a common-address pattern; it is not a complete email-address parser.
 
-`--secrets-file` accepts up to 100 literal values, one per non-empty UTF-8 line, each 4â€“4,096 characters. No comment syntax is used. Literal strings are matched exactly, not as regex. Add such files under `local-data` when using Git locally.
+`--secrets-file` accepts up to 100 literal values, one per non-empty UTF-8 line, each 4 to 4,096 characters. No comment syntax is used. Literal strings are matched exactly, not as regex. Add such files under `local-data` when using Git locally.
 
 Overlapping matches form one replacement region. Per-rule match counts can overlap; `redactions` counts actual replacement regions. At most 100,000 pattern matches are accepted per operation.
 
@@ -94,7 +102,7 @@ py -3 -m microtools_free streamusageaudit examples/stream-complete.sse --saved e
 
 Reads a previously captured OpenAI Chat Completions SSE response body. Checks observed finish/terminal markers and token-count fields, then optionally compares them with a saved response's `usage` object. It uses the latest snapshot with valid count types, never adds snapshots together, and keeps missing counts distinct from zero. The second example deliberately detects lost cached/reasoning fields and exits `1`.
 
-This release supports that SSE profile only. It does not capture traffic, call an API, recover absent usage, calculate bills or establish that a complete request was recorded. See [input formats and limits](docs/DIAGNOSTICS.md#streamusageaudit).
+A match covers the compared token counts. Check that the saved file belongs to the same request yourself. This release supports that SSE profile only. It does not capture traffic, call an API, recover absent usage, calculate bills or establish that a complete request was recorded. See [input formats and limits](docs/DIAGNOSTICS.md#streamusageaudit).
 
 ## RetryLens
 
@@ -116,7 +124,7 @@ py -3 -m microtools_free batchcontractcheck examples/batch-results.jsonl --kind 
 
 Checks strict JSON objects, envelope field types and duplicate `custom_id` values. Input files are also checked for consistent endpoints and explicit model names. Three self-contained JSON Schemas are bundled under profile `openai-batch-envelope-2026-10-17`, for `input`, `result` and `error` files.
 
-Request/response body objects remain opaque. A well-formed provider error can pass the result/error format check; that does not mean the request succeeded. Model availability, endpoint-specific parameters, input/output reconciliation and API submission are outside this tool. See [profile details](docs/DIAGNOSTICS.md#batchcontractcheck).
+Request/response body objects remain opaque. Read `format_result` alongside `provider_error_rows` and `http_error_rows`. A well-formed provider error can pass the result/error format check; that does not mean the request succeeded. Model availability, endpoint-specific parameters, input/output reconciliation and API submission are outside this tool. See [profile details](docs/DIAGNOSTICS.md#batchcontractcheck).
 
 ## Output behavior and limits
 
@@ -137,9 +145,9 @@ py -3 -m unittest discover -s tests -v
 py -3 scripts/verify.py --output local-test-results.json
 ```
 
-Version 0.2.0 passed 119 functional tests locally on Windows with Python 3.14.3, with zero failures, errors or skips. The [retained result](verification/python-3.14-v0.2.0.json) includes individual test names and the log. Tests cover all seven tools, CLI exit codes, refusal to overwrite inputs/outputs, malformed and truncated data, usage comparison, retry timing and Batch formats. The demo exercises all seven with fictional data.
+For version 0.2.1 see the [local functional test results](verification/python-3.12-v0.2.1.json) and the GitHub checks for the commit you downloaded. Evidence from earlier releases is historical. Tests cover all seven tools, CLI exit codes, refusal to overwrite inputs/outputs, malformed and truncated data, usage comparison, retry timing and Batch formats. The demo exercises all seven with fictional data.
 
-The current GitHub workflow runs on Ubuntu/Windows with Python 3.11, 3.13 and 3.14. In addition to the tests and demo, it compares the fixed Batch field checks with an independent JSON Schema implementation, installs the package, and exercises all seven installed commands outside the checkout. The validator is a development-only dependency. See [live results](https://github.com/brookmasonangel/microtools-free/actions/workflows/tests.yml) for completed executions. Older files in `verification` with 55 tests describe the previous four-tool version, not the new three tools.
+The current GitHub workflow runs on Ubuntu/Windows with Python 3.11, 3.13 and 3.14. In addition to the tests and demo, it compares the fixed Batch field checks with an independent JSON Schema implementation, installs the package, and exercises all seven installed commands outside the checkout. The validator is a development-only dependency. See [live results](https://github.com/brookmasonangel/microtools-free/actions/workflows/tests.yml) for completed executions. Older files in `verification` with 55 tests describe the previous four-tool version, excluding the three recording and batch diagnostics.
 
 Run directly from the extracted source folder, or install from that folder:
 

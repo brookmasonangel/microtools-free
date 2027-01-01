@@ -5,6 +5,7 @@ import json
 import math
 import os
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,17 @@ def _finite_float(value: str) -> float:
     return result
 
 
+def _config_float(value: str) -> float:
+    result = _finite_float(value)
+    try:
+        if Decimal(value) == Decimal(json.dumps(result, allow_nan=False)):
+            return result
+    except InvalidOperation:
+        pass
+    raise ToolError("ConfigDiff cannot preserve a decimal value in JSON output. "
+                    "Compare the source text or use a decimal-aware tool.")
+
+
 def _unique_keys(pairs: list[tuple[str, Any]]) -> dict:
     result = {}
     for key, value in pairs:
@@ -40,9 +52,11 @@ def _unique_keys(pairs: list[tuple[str, Any]]) -> dict:
     return result
 
 
-def parse_json(text: str, label: str = "JSON") -> Any:
+def parse_json(text: str, label: str = "JSON", *, check_decimals: bool = False) -> Any:
     try:
-        return json.loads(text, parse_constant=_reject_constant, parse_float=_finite_float, object_pairs_hook=_unique_keys)
+        return json.loads(text, parse_constant=_reject_constant,
+                          parse_float=_config_float if check_decimals else _finite_float,
+                          object_pairs_hook=_unique_keys)
     except ToolError:
         raise
     except (ValueError, TypeError, RecursionError) as exc:
@@ -59,8 +73,8 @@ def read_text(path: str | Path, *, preserve_bom: bool = False) -> str:
         raise ToolError(f"Use a UTF-8 text file: {path.name}") from exc
 
 
-def read_json(path: str | Path) -> Any:
-    return parse_json(read_text(path), str(path))
+def read_json(path: str | Path, *, check_decimals: bool = False) -> Any:
+    return parse_json(read_text(path), str(path), check_decimals=check_decimals)
 
 
 def canonical(value: Any) -> bytes:

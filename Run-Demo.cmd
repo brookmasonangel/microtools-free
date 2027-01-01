@@ -1,12 +1,9 @@
 @echo off
-setlocal
-cd /d "%~dp0"
-where py >nul 2>nul
-if errorlevel 1 goto usepython
-py -3 -m microtools_free.demo
-goto finished
-:usepython
-python -m microtools_free.demo
-:finished
-echo.
+setlocal EnableExtensions DisableDelayedExpansion
+if not exist "%~dp0Open-Tools.cmd" goto missing
+rem Transfer to the shared launcher and preserve its exit code.
+"%~dp0Open-Tools.cmd" --demo
+:missing
+echo Open-Tools.cmd is missing. Extract the complete source ZIP and try again.
 pause
+exit /b 2

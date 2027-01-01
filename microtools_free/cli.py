@@ -97,7 +97,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.format == "text":
                 rendered = report["diff"] or "No differences under the selected comparison mode.\n"
         elif args.tool == "configdiff":
-            report = config_diff(read_json(args.before), read_json(args.after), ignore=args.ignore)
+            report = config_diff(read_json(args.before, check_decimals=True),
+                                 read_json(args.after, check_decimals=True), ignore=args.ignore)
             code = int(report["changed"])
         elif args.tool == "streamusageaudit":
             if args.saved_is_usage and not args.saved:
